@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pomofocus (статично)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #2f7c79;
+            --card: rgba(255, 255, 255, 0.08);
+            --muted: rgba(255, 255, 255, 0.8);
+            --white: #ffffff;
+            --accent: #3aa29c;
+            font-family: 'Nunito', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* top bar */
+        .topbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 28px;
+            max-width: 1100px;
+        }
+
+        .logo {
+            font-weight: 800
+        }
+
+        .ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* container */
+        .container {
+            width: 100%;
+            max-width: 640px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* timer card */
+        .timer-card {
+            width: 100%;
+            background: var(--card);
+            padding: 36px 28px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .modes {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .mode {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+
+        .mode.active {
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        .timer-display {
+            font-size: 96px;
+            font-weight: 800;
+            margin: 10px 0 18px;
+        }
+
+        .start {
+            background: var(--white);
+            color: var(--accent);
+            padding: 12px 34px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* meta */
+        .meta {
+            margin: 18px 0;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center
+        }
+
+        /* tasks */
+        .tasks {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .tasks h3 {
+            margin: 8px 0 12px;
+            font-weight: 700
+        }
+
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .task {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 12px 14px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="logo">Pomofocus</div>
+        <div>
+            <button class="ghost">Report</button>
+            <button class="ghost">Setting</button>
+            <button class="ghost">Sign In</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="timer-card">
+            <div class="modes">
+                <button class="mode">Pomodoro</button>
+                <button class="mode active">Short Break</button>
+                <button class="mode">Long Break</button>
+            </div>
+
+            <div class="timer-display">05:00</div>
+            <button class="start">START</button>
+        </section>
+
+        <div class="meta">
+            <div>#1</div>
+            <div>13.09</div>
+        </div>
+
+        <section class="tasks">
+            <h3>Tasks</h3>
+            <ul class="task-list">
+                <li class="task"><span>react learning</span><span class="badge">8/2</span></li>
+                <li class="task"><span>12.09</span><span class="badge">4/2</span></li>
+                <li class="task"><span>13.09</span><span class="badge">4/4</span></li>
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>
